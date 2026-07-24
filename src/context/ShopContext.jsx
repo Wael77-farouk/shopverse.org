@@ -6,7 +6,7 @@ import axios from "axios"
 export const ShopContext = createContext();
 
 const ShopContextProvider = (props) => {
-  const currency = '$';
+  const currency = 'LE';
   const delivery_fee = 10;
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [search, setSearch] = useState('');
@@ -21,12 +21,7 @@ const ShopContextProvider = (props) => {
     console.log('🛍️ Cart items changed:', cartItems);
   }, [cartItems]);
 
-  const addToCart = async (itemId, size) => {
-    if (!size) {
-      toast.error('Please Select a Product Size');
-      return;
-    }
-
+  const addToCart = async (itemId) => {
     // لو لسه بيحمل البيانات، استنى
     if (cartItems === null) {
       toast.error('Loading cart data...');
@@ -36,14 +31,9 @@ const ShopContextProvider = (props) => {
     let cartData = structuredClone(cartItems);
 
     if (cartData[itemId]) {
-      if (cartData[itemId][size]) {
-        cartData[itemId][size] += 1;
-      } else {
-        cartData[itemId][size] = 1;
-      }
+      cartData[itemId] += 1;
     } else {
-      cartData[itemId] = {};
-      cartData[itemId][size] = 1;
+      cartData[itemId] = 1;
     }
 
     setCartItems(cartData);
@@ -51,7 +41,7 @@ const ShopContextProvider = (props) => {
     
     if (token) {
       try {
-        await axios.post(backendUrl + '/api/cart/add', { itemId, size }, { headers: { token } })
+        await axios.post(backendUrl + '/api/cart/add', { itemId }, { headers: { token } })
       } catch (error) {
         console.log(error);
         toast.error(error.message)
@@ -64,42 +54,31 @@ const ShopContextProvider = (props) => {
 
     let totalCount = 0;
     for (const productId in cartItems) {
-      for (const size in cartItems[productId]) {
-        const quantity = cartItems[productId][size];
-        if (quantity > 0) {
-          totalCount += quantity;
-        }
+      const quantity = cartItems[productId];
+      if (quantity > 0) {
+        totalCount += quantity;
       }
     }
     return totalCount;
   };
 
-  const updateQuantity = async (itemId, size, quantity) => {
+  const updateQuantity = async (itemId, quantity) => {
     if (cartItems === null) return; // لو لسه بيحمل
     
     let cartData = structuredClone(cartItems);
     
     // لو الكمية 0 أو أقل، شيل المنتج من الكارت
     if (quantity <= 0) {
-      if (cartData[itemId]) {
-        delete cartData[itemId][size];
-        // لو مفيش sizes تاني، شيل المنتج كله
-        if (Object.keys(cartData[itemId]).length === 0) {
-          delete cartData[itemId];
-        }
-      }
+      delete cartData[itemId];
     } else {
-      if (!cartData[itemId]) {
-        cartData[itemId] = {};
-      }
-      cartData[itemId][size] = quantity;
+      cartData[itemId] = quantity;
     }
     
     setCartItems(cartData);
     
     if (token) {
       try {
-        await axios.post(backendUrl + '/api/cart/update', { itemId, size, quantity }, { headers: { token } })
+        await axios.post(backendUrl + '/api/cart/update', { itemId, quantity }, { headers: { token } })
       } catch (error) {
         console.log(error)
         toast.error(error.message)
@@ -107,22 +86,26 @@ const ShopContextProvider = (props) => {
     }
   }
 
+  // بترجع السعر الفعلي للمنتج: سعر العرض لو موجود وأقل من السعر الأصلي، غير كده السعر الأصلي
+  const getEffectivePrice = (product) => {
+    if (product.offerPrice && product.offerPrice > 0 && product.offerPrice < product.price) {
+      return product.offerPrice;
+    }
+    return product.price;
+  }
+
   const getCartAmount = () => {
     if (cartItems === null || products.length === 0) return 0; // تأكد من وجود المنتجات
 
     let totalAmount = 0;
-    for(const items in cartItems){
-      let itemInfo = products.find((product) => product._id === items);
+    for (const itemId in cartItems) {
+      let itemInfo = products.find((product) => product._id === itemId);
       
       // تأكد من وجود المنتج قبل الحساب
-      if (itemInfo) {
-        for(const item in cartItems[items]){
-          if (cartItems[items][item] > 0) {
-            totalAmount += itemInfo.price * cartItems[items][item];
-          }
-        }
-      } else {
-        console.warn('Product not found for ID:', items);
+      if (itemInfo && cartItems[itemId] > 0) {
+        totalAmount += getEffectivePrice(itemInfo) * cartItems[itemId];
+      } else if (!itemInfo) {
+        console.warn('Product not found for ID:', itemId);
       }
     }
     return totalAmount;
@@ -221,6 +204,7 @@ const ShopContextProvider = (props) => {
     getCartCount,
     updateQuantity,
     getCartAmount,
+    getEffectivePrice,
     navigate,
     backendUrl,
     token,

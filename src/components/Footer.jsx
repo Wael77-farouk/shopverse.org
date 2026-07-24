@@ -9,7 +9,9 @@ const Footer = () => {
         <div>
           <img src={assets.logo} className='mb-5 w-32' alt="" />
           <p className='w-full md:w-2/3 text-gray-900'>
-            E-Commerce Online website that provides a wide range of products from clothing to electronics, offering a seamless shopping experience with secure payment options and fast delivery.
+            A pharmacist-curated selection of skincare, hair care, and body care 
+            essentials. Every product is vetted for safety and efficacy, and every 
+            routine is built around your actual skin type — not trends.
           </p>
         </div>
         <div>

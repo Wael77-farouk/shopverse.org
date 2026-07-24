@@ -98,79 +98,127 @@ useEffect(() => {
                     <p className='mb-3 text-sm font-medium'>CATEGORIES</p>
                     <div className='flex flex-col gap-2 text-sm font-light text-gray-700'>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Men'} onChange={toggleCategory}/> Men
+                            <input className='w-3' type='checkbox' value={'Cardio'} onChange={toggleCategory}/> Cardio
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Women'} onChange={toggleCategory}/> Women
+                            <input className='w-3' type='checkbox' value={'Cold&Flu'} onChange={toggleCategory}/> Cold&Flu
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Kids'} onChange={toggleCategory}/> kids
+                            <input className='w-3' type='checkbox' value={'Analegesics'} onChange={toggleCategory}/> Analegesics
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Electronic Devices'} onChange={toggleCategory}/> Electronic Devices
+                            <input className='w-3' type='checkbox' value={'Antibiotics'} onChange={toggleCategory}/> Antibiotics
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Household Appliances'} onChange={toggleCategory}/> Household Appliances
+                            <input className='w-3' type='checkbox' value={'Antidiabetics'} onChange={toggleCategory}/> Antidiabetics
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Lipids'} onChange={toggleCategory}/> Lipids
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Gastrointestinal'} onChange={toggleCategory}/> Gastrointestinal
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Antidiarrheals'} onChange={toggleCategory}/> Antidiarrheals
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Laxatives'} onChange={toggleCategory}/> Laxatives
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Antipsychotics'} onChange={toggleCategory}/> Antipsychotics
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Endocrine'} onChange={toggleCategory}/> Endocrine
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Ophthalmic'} onChange={toggleCategory}/> Ophthalmic
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Otic'} onChange={toggleCategory}/> Otic
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Gynecological'} onChange={toggleCategory}/> Gynecological
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Urological'} onChange={toggleCategory}/> Urologiacl
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Pediateric'} onChange={toggleCategory}/> Pediateric
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Antiviral&fungal'} onChange={toggleCategory}/> Antiviral&fungal
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Muscles'} onChange={toggleCategory}/> Muscles
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Dermatological'} onChange={toggleCategory}/> Dermatological
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Vitamins'} onChange={toggleCategory}/> Vitamins
                         </p>
                         <p className='flex gap-2'>
                             <input className='w-3' type='checkbox' value={'MakeUp'} onChange={toggleCategory}/> MakeUp
-                        </p>
-                        <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Cars Accessories'} onChange={toggleCategory}/> Cars Accessories
                         </p>
                     </div>
                 </div>
                 {/* Subcategory Filter */}
                 <div className={`border border-gray-300 pl-5 py-3 my-5 ${ShowFilter ? '' : 'hidden'} sm:block`}>
-                    <p className='mb-3 text-sm font-medium'>TYPE</p>
+                    <p className='mb-3 text-sm font-medium'>MAKEUP</p>
                     <div className='flex flex-col gap-2 text-sm font-light text-gray-700'>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Topwear'}onChange={toggleSubCategory}/> Topwear
+                            <input className='w-3' type='checkbox' value={'Cleanser'}onChange={toggleSubCategory}/> Cleanser
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Bottomwear'}onChange={toggleSubCategory}/> Bottomwear
+                            <input className='w-3' type='checkbox' value={'Moisturizer'}onChange={toggleSubCategory}/> Moisturizer
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Winterwear'}onChange={toggleSubCategory}/> Winterwear
+                            <input className='w-3' type='checkbox' value={'Sunscreen'}onChange={toggleSubCategory}/> Sunscreen
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Dresses'}onChange={toggleSubCategory}/> Dresses
+                            <input className='w-3' type='checkbox' value={'CiCa Cream'}onChange={toggleSubCategory}/> CiCa Cream
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Pajamas'}onChange={toggleSubCategory}/> Pajamas
+                            <input className='w-3' type='checkbox' value={'Serums'}onChange={toggleSubCategory}/> Serums
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Deodrant'}onChange={toggleSubCategory}/> Deodrant
                         </p>
                         <p className='flex gap-2'>
                             <input className='w-3' type='checkbox' value={'Perfumes and Body Splash'}onChange={toggleSubCategory}/> Perfumes and Body Splash
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Shoes'}onChange={toggleSubCategory}/> Shoes
+                            <input className='w-3' type='checkbox' value={'Toner'}onChange={toggleSubCategory}/> Toner
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Laptop'}onChange={toggleSubCategory}/> Laptop
+                            <input className='w-3' type='checkbox' value={'Scrup'}onChange={toggleSubCategory}/> Scrup
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Mobile'}onChange={toggleSubCategory}/> Mobile
+                            <input className='w-3' type='checkbox' value={'Face Mask'}onChange={toggleSubCategory}/> Face Mask
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'TV Screens'}onChange={toggleSubCategory}/> TV Screens
+                            <input className='w-3' type='checkbox' value={'Whitening Cream'}onChange={toggleSubCategory}/> Whitening Cream
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Refrigerator'}onChange={toggleSubCategory}/> Refrigerator
+                            <input className='w-3' type='checkbox' value={'Anti-Pigmentation'}onChange={toggleSubCategory}/> Anti-Pigmentation
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Dishwasher'}onChange={toggleSubCategory}/> Dishwasher
+                            <input className='w-3' type='checkbox' value={'Body Care'}onChange={toggleSubCategory}/> Body Care
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Blender'}onChange={toggleSubCategory}/> Blender
+                            <input className='w-3' type='checkbox' value={'Scar Care'}onChange={toggleSubCategory}/> Scar Care
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Washing Machine'}onChange={toggleSubCategory}/> Washing Machine
+                            <input className='w-3' type='checkbox' value={'Eye Care'}onChange={toggleSubCategory}/> Eye Care
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Clothes Iron'}onChange={toggleSubCategory}/> Clothes Iron
+                            <input className='w-3' type='checkbox' value={'Lip Care'}onChange={toggleSubCategory}/> Lip Care
                         </p>
                         <p className='flex gap-2'>
-                            <input className='w-3' type='checkbox' value={'Kitchenware'}onChange={toggleSubCategory}/> Kitchenware
+                            <input className='w-3' type='checkbox' value={'Sensitive Area'}onChange={toggleSubCategory}/> Sensitive Area
+                        </p>
+                        <p className='flex gap-2'>
+                            <input className='w-3' type='checkbox' value={'Routines'}onChange={toggleSubCategory}/> Routines
                         </p>
                         </div>
                 </div>

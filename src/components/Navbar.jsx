@@ -32,6 +32,10 @@ const Navbar = () => {
             <p>COLLECTION</p>
             <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
           </NavLink>
+          <NavLink to="/routines" className="flex flex-col items-center gap-1">
+            <p>ROUTINES</p>
+            <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
+          </NavLink>
           <NavLink to="/about" className="flex flex-col items-center gap-1">
             <p>ABOUT</p>
             <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
@@ -95,6 +99,7 @@ const Navbar = () => {
 
           <NavLink to="/" onClick={() => setVisible(false)} className="p-3 hover:bg-gray-100">HOME</NavLink>
           <NavLink to="/collection" onClick={() => setVisible(false)} className="p-3 hover:bg-gray-100">COLLECTION</NavLink>
+          <NavLink to="/routines" onClick={() => setVisible(false)} className="p-3 hover:bg-gray-100">ROUTINES</NavLink>
           <NavLink to="/about" onClick={() => setVisible(false)} className="p-3 hover:bg-gray-100">ABOUT</NavLink>
           <NavLink to="/contact" onClick={() => setVisible(false)} className="p-3 hover:bg-gray-100">CONTACT</NavLink>
           </div>

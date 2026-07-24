@@ -11,32 +11,20 @@ const Cart = () => {
     const [cartData, setCartData] = useState([]);
 
     useEffect(() => {
-        console.log('📋 Cart useEffect running...');
-        console.log('Products length:', products?.length || 0);
-        console.log('CartItems:', cartItems);
-        
-        // التحقق من وجود المنتجات وأن cartItems ليس null أو undefined
         if (products && products.length > 0 && cartItems && typeof cartItems === 'object') {
-            console.log('✅ Processing cart data...');
             const tempData = [];
             
-            for (const items in cartItems) {
-                for (const item in cartItems[items]) {
-                    if (cartItems[items][item] > 0) {
-                        tempData.push({
-                            _id: items,
-                            size: item,
-                            quantity: cartItems[items][item]
-                        })
-                    }
+            for (const itemId in cartItems) {
+                if (cartItems[itemId] > 0) {
+                    tempData.push({
+                        _id: itemId,
+                        quantity: cartItems[itemId]
+                    })
                 }
             }
             
-            console.log('🛒 Cart data processed:', tempData);
             setCartData(tempData);
         } else {
-            console.log('⏳ Waiting for products or cartItems to load...');
-            // تأكد من أن cartItems ليس null قبل تفريغ الكارت
             if (cartItems !== null && cartItems !== undefined) {
                 setCartData([]);
             }
@@ -44,7 +32,6 @@ const Cart = () => {
         
     }, [cartItems, products])
 
-    // عرض loading إذا كانت البيانات لم تحمل بعد
     if (!products || products.length === 0 || cartItems === null || cartItems === undefined) {
         return (
             <div className='border-t pt-14'>
@@ -69,11 +56,12 @@ const Cart = () => {
                     cartData.map((item, index) => {
                         const productData = products.find((product) => product._id === item._id);
                         
-                        // التحقق من وجود بيانات المنتج
                         if (!productData) {
-                            console.log('Product not found for ID:', item._id);
                             return null;
                         }
+
+                        const hasOffer = productData.offerPrice && productData.offerPrice > 0 && productData.offerPrice < productData.price;
+                        const displayPrice = hasOffer ? productData.offerPrice : productData.price;
                         
                         return (
                             <div key={index} className='py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4'>
@@ -85,9 +73,15 @@ const Cart = () => {
                                     />
                                     <div>
                                         <p className='text-xs sm:text-lg font-medium'>{productData.name}</p>
-                                        <div className='flex items-center gap-5 mt-2'>
-                                            <p>{currency}{productData.price}</p>
-                                            <p className='px-2 sm:px-3 sm:py-1 border bg-slate-50'>{item.size}</p>
+                                        <div className='flex items-center gap-2 mt-2 flex-wrap'>
+                                            {hasOffer ? (
+                                                <>
+                                                    <p className='text-gray-400 line-through text-xs sm:text-sm'>{currency}{productData.price}</p>
+                                                    <p className='text-red-600 font-medium'>{currency}{productData.offerPrice}</p>
+                                                </>
+                                            ) : (
+                                                <p>{currency}{productData.price}</p>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -96,9 +90,9 @@ const Cart = () => {
                                     onChange={(e) => {
                                         const value = e.target.value;
                                         if (value === '' || value === '0') {
-                                            updateQuantity(item._id, item.size, 0);
+                                            updateQuantity(item._id, 0);
                                         } else {
-                                            updateQuantity(item._id, item.size, Number(value));
+                                            updateQuantity(item._id, Number(value));
                                         }
                                     }} 
                                     className='border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1' 
@@ -108,7 +102,7 @@ const Cart = () => {
                                 />
                                 
                                 <img 
-                                    onClick={() => updateQuantity(item._id, item.size, 0)} 
+                                    onClick={() => updateQuantity(item._id, 0)} 
                                     className='w-4 mr-4 sm:w-5 cursor-pointer' 
                                     src={assets.bin_icon} 
                                     alt="Delete" 

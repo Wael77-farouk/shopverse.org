@@ -1,26 +1,75 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { assets } from '../assets/assets'
 
+const banners = [
+  {
+    id: 1,
+    image: assets.root_img,
+    link: '/collection',
+  },
+  {
+    id: 2,
+    image: assets.feel_img,
+    link: '/collection',
+  },
+  {
+    id: 3,
+    image: assets.med_img,
+    link: '/collection',
+  },
+  {
+    id: 4,
+    image: assets.lumina_img,
+    link: '/collection',
+  },
+  {
+    id: 5,
+    image: assets.miss_img,
+    link: '/collection',
+  },
+]
+
 const Hero = () => {
+  const [current, setCurrent] = useState(0)
+
+  // تبديل أوتوماتيك كل 4 ثواني
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % banners.length)
+    }, 4000)
+    return () => clearInterval(timer)
+  }, [])
+
   return (
-    <div className='flex flex-col sm:flex-row border border-gray-400'>
-      {/* Hero Left Side */}
-      <div className='w-full sm:w-1/2 flex items-center justify-center py-10 sm:py-0'>
-        <div className='text-[#414141]'>
-          <div className='flex items-center gap-2'>
-            <div className='w-8 md:w-11 h-[2px] bg-[#414141]'></div>
-            <p className='font-medium text-sm md:text-base'>OUR BESTSELLERS</p>
-          </div>
-          <h1 className=' prata-regular text-3xl sm:text-3xl lg:text-5xl leading-relaxed'>Latest Arrivals</h1>
-          <div className='flex items-center gap-2'>
-            <p className='font-semibold text-sm md:text-base'>SHOP NOW</p>
-            <div className='w-8 md:w-11 h-[1px] bg-[#414141]'></div>
-          </div>
-        </div>
+    <div className='relative w-full overflow-hidden border border-gray-400'>
+      <div
+        className='flex transition-transform duration-700 ease-in-out'
+        style={{ transform: `translateX(-${current * 100}%)` }}
+      >
+        {banners.map((banner) => (
+          <Link to={banner.link} key={banner.id} className='w-full flex-shrink-0'>
+            <img
+              src={banner.image}
+              alt='offer banner'
+              className='w-full h-[260px] sm:h-[380px] md:h-[460px] object-cover'
+            />
+          </Link>
+        ))}
       </div>
-      {/* Add your Hero Right Side content here if any */}
-    <img className='w-full sm:w-1/2' src={assets.hero_img} alt="" />'
-    
+
+      {/* نقط التنقل تحت */}
+      <div className='absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2'>
+        {banners.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrent(index)}
+            className={`w-2.5 h-2.5 rounded-full transition-colors ${
+              current === index ? 'bg-white' : 'bg-white/50'
+            }`}
+          />
+        ))}
+      </div>
     </div>
   )
 }
